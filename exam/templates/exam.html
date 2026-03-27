@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>APT Exam</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+}
+
+.header{
+background:#1a237e;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+}
+
+.container{
+display:flex;
+height:90vh;
+}
+
+.question-area{
+flex:3;
+padding:40px;
+background:white;
+}
+
+.side-panel{
+flex:1;
+background:#eef1f7;
+padding:20px;
+border-left:2px solid #ddd;
+}
+
+.timer{
+font-size:26px;
+color:red;
+text-align:center;
+margin-bottom:20px;
+}
+
+/* OPTIONS */
+
+.option{
+display:block;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:30px;
+}
+
+.btn{
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-right:10px;
+color:white;
+}
+
+.next{
+background:#1a237e;
+}
+
+.skip{
+background:#e74c3c;
+}
+
+.submit{
+background:#27ae60;
+}
+
+/* QUESTION PANEL */
+
+.qpanel{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+}
+
+.qbox{
+padding:10px;
+text-align:center;
+background:white;
+border-radius:5px;
+border:1px solid #ccc;
+font-weight:bold;
+}
+
+/* STATUS COLORS */
+
+.answered{
+background:#2ecc71;
+color:white;
+}
+
+.skipped{
+background:#e74c3c;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Apollo IT Education - APT Exam</h2>
+<div>Question {{qno}} / {{total}}</div>
+</div>
+
+<div class="container">
+
+<!-- QUESTION AREA -->
+
+<div class="question-area">
+
+<h2>{{question.question}}</h2>
+
+<form method="POST" id="examForm">
+{% csrf_token %}
+
+{% for option in question.options %}
+
+<label class="option">
+<input type="radio" name="answer" value="{{option}}">
+{{option}}
+</label>
+
+{% endfor %}
+
+<div class="buttons">
+
+<button type="button" class="btn next" onclick="nextQuestion()">
+Next
+</button>
+
+<button type="button" class="btn skip" onclick="skipQuestion()">
+Skip
+</button>
+
+<button type="button" class="btn submit" onclick="submitExam()">
+Submit Exam
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- SIDE PANEL -->
+
+<div class="side-panel">
+
+<div class="timer">
+
+⏱ Time Left  
+<br>
+<span id="time">30</span> sec
+
+</div>
+
+<h3>Questions</h3>
+
+<div class="qpanel">
+
+{% for i in question_numbers %}
+
+<div id="q{{i}}" class="qbox">
+{{i}}
+</div>
+
+{% endfor %}
+
+</div>
+
+<br>
+
+<p>
+🟩 Answered<br>
+🟥 Skipped<br>
+⬜ Not Visited
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* TIMER */
+
+let time = 30;
+
+let timer = setInterval(function(){
+
+document.getElementById("time").innerHTML = time;
+
+time--;
+
+if(time < 0){
+
+clearInterval(timer);
+
+skipQuestion();
+
+}
+
+},1000);
+
+
+/* NEXT QUESTION */
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="answer"]:checked');
+
+if(selected){
+
+localStorage.setItem("q{{qno}}","answered");
+
+}else{
+
+localStorage.setItem("q{{qno}}","skipped");
+
+}
+
+document.getElementById("examForm").submit();
+
+}
+
+
+/* SKIP QUESTION */
+
+function skipQuestion(){
+
+localStorage.setItem("q{{qno}}","skipped");
+
+window.location.href="/exam/{{qno|add:1}}/";
+
+}
+
+
+/* SUBMIT EXAM */
+
+function submitExam(){
+
+if(confirm("Submit Exam?")){
+
+localStorage.clear();
+
+window.location.href="/result/";
+
+}
+
+}
+
+
+/* LOAD STATUS */
+
+function loadStatus(){
+
+let total = {{total}};
+
+for(let i=1;i<=total;i++){
+
+let status = localStorage.getItem("q"+i);
+
+let box = document.getElementById("q"+i);
+
+if(status=="answered"){
+box.classList.add("answered");
+}
+
+if(status=="skipped"){
+box.classList.add("skipped");
+}
+
+}
+
+}
+
+loadStatus();
+
+</script>
+
+</body>
+</html>

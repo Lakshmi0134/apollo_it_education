@@ -1,0 +1,118 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>APT Scholarship Exam</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+}
+
+/* Banner */
+
+.banner{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+color:white;
+
+padding:15px 30px;
+
+}
+
+/* Logo */
+
+.banner img{
+
+height:70px;
+
+}
+
+/* Title */
+
+.banner-title{
+
+font-size:28px;
+font-weight:bold;
+letter-spacing:1px;
+
+}
+
+/* Navigation */
+
+.nav{
+
+margin-left:auto;
+
+}
+
+.nav a{
+
+color:white;
+margin-left:20px;
+text-decoration:none;
+font-size:16px;
+
+}
+
+.nav a:hover{
+
+text-decoration:underline;
+
+}
+
+/* Page Content */
+
+.container{
+
+padding:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="banner">
+
+<div style="display:flex;align-items:center;">
+
+<img src="{% static 'images/apollo_logo.jpeg' %}">
+
+<div class="banner-title" style="margin-left:15px;">
+Apollo IT Education
+</div>
+
+</div>
+
+<div class="nav">
+
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'student_registration' %}">Registration</a>
+
+
+</div>
+
+</div>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+</body>
+</html>

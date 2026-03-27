@@ -1,0 +1,294 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Apollo IT Education</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* Navigation Bar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#1a237e;
+padding:12px 40px;
+color:white;
+}
+
+.navbar img{
+height:60px;
+}
+
+.menu a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-size:16px;
+}
+
+.menu a:hover{
+text-decoration:underline;
+}
+
+/* Hero Section */
+
+.hero{
+position:relative;
+height:500px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("{% static 'images/apollo_logo.jpeg' %}");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+opacity:0.2;
+z-index:-1;
+}
+
+.hero-text{
+background:rgba(251,163,22,0.85);
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.hero-text h1{
+color:#1a237e;
+margin-bottom:10px;
+}
+
+.hero-text p{
+margin-bottom:20px;
+}
+
+.hero-text a{
+background:#3b2ef0;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:6px;
+}
+
+/* Courses */
+
+.courses{
+padding:60px;
+background:#f4f6f9;
+text-align:center;
+}
+
+.courses h2{
+font-size:32px;
+margin-bottom:40px;
+color:#1a237e;
+}
+
+.course-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+}
+
+.course-card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.course-card:hover{
+transform:translateY(-8px);
+}
+
+.course-card img{
+height:60px;
+margin-bottom:10px;
+}
+
+.course-card h3{
+font-size:18px;
+}
+
+/* Sections */
+
+.section{
+padding:60px 80px;
+text-align:center;
+}
+
+/* Footer */
+
+.footer{
+background:#1a237e;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div>
+<img src="{% static 'images/apollo_logo.jpeg' %}" alt="apollo">
+</div>
+
+<div class="menu">
+<a href="#">Home</a>
+<a href="#courses">Courses</a>
+<a href="#achievements">Achievements</a>
+<a href="#events">Events</a>
+
+<a href="{% url 'institution_login' %}">
+APT Exam Login
+</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-text">
+
+<h1>Apollo IT Education</h1>
+
+<p>Empowering Students with Technology Skills</p>
+
+<a href="{% url 'institution_login' %}">
+Institution Login
+</a>
+
+</div>
+
+</div>
+
+<!-- COURSES -->
+
+<section class="courses" id="courses">
+
+<h2>Our Professional Courses</h2>
+
+<div class="course-container">
+
+<div class="course-card">
+<img src="{% static 'course_logos/sap.png' %}">
+<h3>SAP</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/sap.png' %}">
+<h3>Fullstack Web Developer</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/sap.png' %}">
+<h3>MS OFFICE</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/sap.png' %}">
+<h3>C,C++ Programming</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/python.png' %}">
+<h3>Python Programming</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/web.png' %}">
+<h3>TallyPrime</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/video.png' %}">
+<h3>Power BI</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/graphics.png' %}">
+<h3>Data Analysis</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/animation.png' %}">
+<h3>Artificial Intelligence</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/marketing.png' %}">
+<h3>Digital Marketing</h3>
+</div>
+
+<div class="course-card">
+<img src="{% static 'course_logos/tally.png' %}">
+<h3>Graphical Designing</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<div class="section" id="achievements">
+
+<h2>Achievements</h2>
+
+<p>Hundreds of students trained and placed successfully.</p>
+
+</div>
+
+<!-- EVENTS -->
+
+<div class="section" id="events">
+
+<h2>Events</h2>
+
+<p>APT Scholarship Exam, Coding Workshops, and Tech Seminars.</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+Apollo IT Education  
+Podaturpet | Contact: 8870732207
+
+</div>
+
+</body>
+</html>

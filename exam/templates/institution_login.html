@@ -1,0 +1,161 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Apollo IT Education - Institution Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* Background */
+
+body{
+
+height:100vh;
+
+background-image:url("{% static 'images/apollo_logo.jpeg' %}");
+background-repeat:no-repeat;
+background-position:center;
+background-size:contain;
+
+background-color:#0f2027;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+/* Dark overlay */
+
+body::before{
+
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.65);
+
+}
+
+/* Login Card */
+
+.login-card{
+
+position:relative;
+width:380px;
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+
+padding:40px;
+border-radius:12px;
+
+box-shadow:0 8px 30px rgba(0,0,0,0.5);
+
+text-align:center;
+color:white;
+
+}
+
+/* Logo */
+
+.logo{
+
+height:80px;
+margin-bottom:15px;
+
+}
+
+/* Title */
+
+.title{
+
+font-size:22px;
+margin-bottom:25px;
+
+}
+
+/* Inputs */
+
+input{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+
+border:none;
+border-radius:6px;
+
+outline:none;
+
+}
+
+/* Button */
+
+button{
+
+width:100%;
+padding:12px;
+
+background:#f39c12;
+border:none;
+
+color:white;
+font-size:16px;
+border-radius:6px;
+
+cursor:pointer;
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#e67e22;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<img src="{% static 'images/apollo_logo.jpeg' %}" class="logo">
+
+<div class="title">
+Apollo IT Education<br>
+APT Scholarship Exam Portal
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Institution Username">
+
+<input type="password" name="password" placeholder="Password">
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

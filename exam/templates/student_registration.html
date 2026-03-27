@@ -1,0 +1,125 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>APT Student Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,#2193b0,#6dd5ed);
+}
+
+.container{
+width:650px;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+h2{
+text-align:center;
+color:#333;
+}
+
+label{
+font-weight:bold;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+button{
+background:#ff6600;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#e65c00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div style="text-align:center;margin-bottom:20px;">
+
+<img src="{% static 'images/apollo_logo.jpeg' %}" height="100">
+
+<h2>Apollo IT Education</h2>
+<h3>APT Scholarship Exam – Student Registration</h3>
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Region *</label>
+<select name="region">
+<option>--Select Region--</option>
+<option>TIRUTTANI</option>
+<option>PALLIPET</option>
+</select>
+
+<label>Centre *</label>
+<select name="centre">
+<option>Apollo IT Education</option>
+</select>
+
+<label>Exam *</label>
+<select name="exam">
+<option>APT Scholarship Exam</option>
+</select>
+
+<label>Name *</label>
+<input type="text" name="name" required>
+
+<label>Location / Place *</label>
+<input type="text" name="location" required>
+
+<label>City / District *</label>
+<input type="text" name="city" required>
+
+<label>Mobile *</label>
+<input type="text" name="mobile" required>
+
+<label>Email *</label>
+<input type="email" name="email" required>
+
+<label>State *</label>
+<input type="text" name="state" required>
+
+<center>
+<button type="submit">Register & Start Exam</button>
+</center>
+
+</form>
+
+</div>
+
+</body>
+</html>
+

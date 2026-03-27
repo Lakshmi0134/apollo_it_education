@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.dashboard-container{
+max-width:1100px;
+margin:auto;
+margin-top:40px;
+}
+
+.dashboard-title{
+text-align:center;
+font-size:30px;
+color:#1a237e;
+margin-bottom:30px;
+font-weight:bold;
+}
+
+/* Cards */
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.dashboard-card{
+
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 4px 15px rgba(0,0,0,0.15);
+text-align:center;
+transition:0.3s;
+
+}
+
+.dashboard-card:hover{
+
+transform:translateY(-5px);
+box-shadow:0px 6px 20px rgba(0,0,0,0.25);
+
+}
+
+.card-icon{
+
+font-size:40px;
+margin-bottom:10px;
+
+}
+
+.card-title{
+
+font-size:18px;
+margin-bottom:15px;
+color:#333;
+
+}
+
+.card-btn{
+
+background:#f39c12;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+
+}
+
+.card-btn:hover{
+
+background:#e67e22;
+
+}
+
+</style>
+
+<div class="dashboard-container">
+
+<div class="dashboard-title">
+APT Scholarship Exam Dashboard
+</div>
+
+<div class="card-grid">
+
+<!-- Student Registration -->
+
+<div class="dashboard-card">
+
+<div class="card-icon">📝</div>
+
+<div class="card-title">Student Registration</div>
+
+<a href="{% url 'student_registration' %}">
+<button class="card-btn">Open</button>
+</a>
+
+</div>
+
+<!-- Start Exam -->
+
+<div class="dashboard-card">
+
+<div class="card-icon">💻</div>
+
+<div class="card-title">Start Exam</div>
+
+<a href="{% url 'exam_page' 1 %}">
+<button class="card-btn">Start</button>
+</a>
+
+</div>
+
+<!-- View Results -->
+
+<div class="dashboard-card">
+
+<div class="card-icon">📊</div>
+
+<div class="card-title">View Results</div>
+
+<a href="#">
+<button class="card-btn">View</button>
+</a>
+
+</div>
+
+<!-- Registered Students -->
+
+<div class="dashboard-card">
+
+<div class="card-icon">👨‍🎓</div>
+
+<div class="card-title">Registered Students</div>
+
+<a href="#">
+<button class="card-btn">View List</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
